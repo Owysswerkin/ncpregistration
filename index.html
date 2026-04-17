@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>NextLabs Academy - NCSS Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* CSS from provided reference */
+        .btn-primary {
+            background-color: #1e3a8a;
+            border-color: #1e3a8a;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            background-color: #1e40af;
+            border-color: #1e40af;
+            transform: translateY(-1px);
+        }
+        .form-control {
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s ease;
+            padding: 0.75rem 1rem;
+            width: 100%;
+        }
+        .form-control:focus {
+            border-color: #1e3a8a;
+            outline: none;
+            box-shadow: 0 0 0 0.2rem rgba(30, 58, 138, 0.25);
+        }
+        .text-primary { color: #1e3a8a !important; }
+        .hero-bg { background-color: #1e3a8a; }
+        
+        /* Custom Path Styling */
+        .path-line {
+            position: absolute;
+            top: 24px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e2e8f0;
+            z-index: 0;
+        }
+        .scroll-container::-webkit-scrollbar { height: 6px; }
+        .scroll-container::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .locked-card {
+            background: rgba(241, 245, 249, 0.8);
+            filter: grayscale(1);
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="text-slate-800" x-data="{ view: 'main' }">
+
+    <!-- Hero Section -->
+    <header class="hero-bg text-white pt-16 pb-12">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center gap-10">
+            <!-- Badge -->
+            <div class="w-40 h-40 flex-shrink-0">
+                <svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M100 10L30 40V100C30 150 100 210 100 210C100 210 170 150 170 100V40L100 10Z" fill="#D4AF37" stroke="white" stroke-width="8"/>
+                    <rect x="20" y="85" width="160" height="30" fill="white"/>
+                    <text x="100" y="106" text-anchor="middle" font-weight="bold" font-size="20" fill="#D4AF37">NCSS</text>
+                    <text x="100" y="65" text-anchor="middle" font-weight="bold" font-size="14" fill="white">NEXTLABS</text>
+                    <text x="100" y="145" text-anchor="middle" font-size="10" fill="white">Certified Solutions</text>
+                    <text x="100" y="158" text-anchor="middle" font-size="10" fill="white">Specialist</text>
+                </svg>
+            </div>
+            
+            <div class="text-center md:text-left">
+                <h1 class="text-3xl font-bold mb-3">NCSS Certified Solutions Specialist</h1>
+                <div class="bg-white/10 p-5 rounded-xl border border-white/20">
+                    <h3 class="text-xs uppercase font-bold text-sky-400 mb-2 tracking-widest">Learning Outcome</h3>
+                    <p class="text-sm leading-relaxed">Architect zero-trust policies, integrate dynamic authorization with SAP, and deploy secure DRM via SkyDRM.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        
+        <!-- Collection View -->
+        <div id="main-view">
+            <h2 class="text-xl font-bold mb-8 text-[#1e3a8a]">Program Collections</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- 1. NCSS Policy System -->
+                <div onclick="showDetail()" class="bg-white border-2 border-slate-100 rounded-2xl overflow-hidden cursor-pointer hover:border-[#1e3a8a] transition-all shadow-sm">
+                    <div class="h-32 bg-slate-50 flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-4xl text-[#1e3a8a]"></i>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-[10px] bg-green-100 text-green-700 px-2 py-1 rounded font-bold uppercase">Basic</span>
+                        <h3 class="font-bold text-lg mt-2">NCSS Policy System</h3>
+                        <p class="text-xs text-slate-500 mt-2">Foundation of ABAC and policy architecture.</p>
+                        <div class="mt-4 text-[#1e3a8a] font-bold text-sm">Open Journey →</div>
+                    </div>
+                </div>
+
+                <!-- 2. NCSS SAP Products (LOCKED) -->
+                <div class="relative bg-slate-50 border-2 border-slate-100 rounded-2xl overflow-hidden group">
+                    <div class="h-32 flex items-center justify-center opacity-30">
+                        <i class="fas fa-database text-4xl"></i>
+                    </div>
+                    <div class="p-6 opacity-40">
+                        <span class="text-[10px] bg-slate-200 text-slate-600 px-2 py-1 rounded font-bold uppercase">Locked</span>
+                        <h3 class="font-bold text-lg mt-2">NCSS SAP Products Training</h3>
+                        <p class="text-xs text-slate-500 mt-2">SAP ECC, S/4HANA, and PLM integration.</p>
+                    </div>
+                    <div class="absolute inset-0 bg-white/80 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center p-6 text-center">
+                        <i class="fas fa-lock text-[#1e3a8a] text-2xl mb-2"></i>
+                        <p class="text-xs font-bold text-[#1e3a8a]">Prerequisite Required</p>
+                        <p class="text-[9px] text-slate-500 mt-1 uppercase">Complete NCSS Policy System first</p>
+                    </div>
+                </div>
+
+                <!-- 3. NCSC SkyDRM -->
+                <div class="bg-white border-2 border-slate-100 rounded-2xl overflow-hidden shadow-sm opacity-60">
+                    <div class="h-32 bg-slate-50 flex items-center justify-center">
+                        <i class="fas fa-cloud-upload-alt text-4xl text-slate-400"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg">NCSC SkyDRM</h3>
+                        <p class="text-xs text-slate-500 mt-2">Secure file collaboration and protection.</p>
+                        <div class="mt-4 text-slate-400 font-bold text-sm">Coming Soon</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Detail Path View (Horizontal) -->
+        <div id="detail-view" class="hidden">
+            <button onclick="hideDetail()" class="mb-6 text-slate-500 hover:text-[#1e3a8a] font-bold text-sm flex items-center gap-2">
+                <i class="fas fa-arrow-left"></i> Back to Collections
+            </button>
+            
+            <h2 class="text-2xl font-bold text-[#1e3a8a] mb-8">NCSS Policy System Journey</h2>
+
+            <div class="overflow-x-auto scroll-container pb-10">
+                <div class="flex min-w-[900px] items-start space-x-12 relative px-4">
+                    <div class="path-line"></div>
+
+                    <!-- Step 1 -->
+                    <div class="w-72 flex-shrink-0 relative z-10">
+                        <div class="w-10 h-10 rounded-full bg-[#1e3a8a] text-white flex items-center justify-center font-bold mb-4 shadow-lg">1</div>
+                        <div class="bg-white p-5 rounded-xl border-2 border-[#1e3a8a] shadow-sm">
+                            <h4 class="font-bold text-sm mb-3">Policy System Foundation</h4>
+                            <div class="text-[10px] text-green-600 font-bold uppercase flex items-center gap-1">
+                                <i class="fas fa-certificate"></i> Earn Certification
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="w-72 flex-shrink-0 relative z-10">
+                        <div class="w-10 h-10 rounded-full bg-white border-2 border-slate-200 text-slate-400 flex items-center justify-center font-bold mb-4">2</div>
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                            <h4 class="font-bold text-sm mb-3">Attribute Mapping & Policy Creation</h4>
+                            <div class="text-[10px] text-[#1e3a8a] font-bold uppercase flex items-center gap-1">
+                                <i class="fas fa-laptop-code"></i> Hands-on Assignment
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="w-72 flex-shrink-0 relative z-10">
+                        <div class="w-10 h-10 rounded-full bg-white border-2 border-slate-200 text-slate-400 flex items-center justify-center font-bold mb-4">3</div>
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                            <h4 class="font-bold text-sm mb-3">Final Exam and Project Work</h4>
+                            <div class="text-[10px] text-slate-400 font-bold uppercase flex items-center gap-1">
+                                <i class="fas fa-graduation-cap"></i> Final Assessment
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="mt-auto py-10 border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-6 text-center text-[10px] text-slate-400 uppercase tracking-widest">
+            NextLabs Training Academy 2026
+        </div>
+    </footer>
+
+    <script>
+        function showDetail() {
+            document.getElementById('main-view').classList.add('hidden');
+            document.getElementById('detail-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function hideDetail() {
+            document.getElementById('main-view').classList.remove('hidden');
+            document.getElementById('detail-view').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

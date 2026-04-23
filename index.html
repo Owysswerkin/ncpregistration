@@ -3,202 +3,261 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>NextLabs Academy - NCSS Registration</title>
+    <title>NextLabs Academy Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: #f8fafc;
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f4f7f9;
+        }
+        .portal-header {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0.75rem 1.5rem;
         }
         .btn-primary {
             background-color: #0066ff;
-            border-color: #0066ff;
-            transition: all 0.3s ease;
+            transition: all 0.2s;
             font-weight: 600;
             color: white;
         }
         .btn-primary:hover {
             background-color: #0052cc;
-            border-color: #0052cc;
-            transform: translateY(-1px);
         }
         .form-control {
-            border-radius: 8px;
-            border: 2px solid #e5e7eb;
-            transition: all 0.3s ease;
-            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            border: 1px solid #ced4da;
+            padding: 0.6rem 0.75rem;
             width: 100%;
-            font-size: 0.875rem;
+            font-size: 0.9rem;
         }
         .form-control:focus {
             border-color: #0066ff;
             outline: none;
-            box-shadow: 0 0 0 0.2rem rgba(0, 102, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
         }
-        .hero-bg { background-color: #0066ff; }
+        .card-portal {
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+        .progress-bar {
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #0066ff;
+            border-radius: 3px;
+        }
+        .badge-status {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: #ffd700;
+            color: #000;
+        }
+        .badge-upcoming {
+            background: #e2e8f0;
+            color: #475569;
+        }
+        /* Accent color for Upcoming Courses tab */
+        .tab-accent {
+            background-color: #f59e0b; /* Amber-500 accent */
+            color: white;
+            border: none;
+        }
+        .tab-accent:hover {
+            background-color: #d97706;
+        }
     </style>
 </head>
-<body class="text-slate-800">
+<body>
 
-    <header class="hero-bg text-white pt-16 pb-12">
-        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center gap-10">
-            <div class="w-40 h-40 flex-shrink-0">
-                <svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M100 10L30 40V100C30 150 100 210 100 210C100 210 170 150 170 100V40L100 10Z" fill="#D4AF37" stroke="white" stroke-width="8"/>
-                    <rect x="20" y="85" width="160" height="30" fill="white"/>
-                    <text x="100" y="106" text-anchor="middle" font-weight="bold" font-size="20" fill="#D4AF37">NCSS</text>
-                    <text x="100" y="65" text-anchor="middle" font-weight="bold" font-size="14" fill="white">NEXTLABS</text>
-                    <text x="100" y="145" text-anchor="middle" font-size="10" fill="white">Certified Solutions</text>
-                    <text x="100" y="158" text-anchor="middle" font-size="10" fill="white">Specialist</text>
-                </svg>
-            </div>
-            <div class="text-center md:text-left">
-                <h1 class="text-3xl font-bold mb-3">NCSS Certified Solutions Specialist</h1>
-                <div class="bg-white/10 p-5 rounded-xl border border-white/20">
-                    <h3 class="text-xs uppercase font-bold text-white opacity-80 mb-2 tracking-widest">Learning Outcome</h3>
-                    <p class="text-sm leading-relaxed">Architect zero-trust policies, integrate dynamic authorization with SAP, and deploy secure DRM via SkyDRM.</p>
+    <nav class="portal-header flex items-center justify-between sticky top-0 z-50">
+        <div class="flex items-center gap-4">
+            <i class="fas fa-bars text-slate-500 cursor-pointer"></i>
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 bg-[#0066ff] rounded-full flex items-center justify-center text-white text-[10px]">
+                    <i class="fas fa-tachometer-alt"></i>
                 </div>
+                <span class="font-bold text-slate-700 text-sm">Dashboard</span>
             </div>
         </div>
-    </header>
+        <div class="flex items-center gap-6 text-slate-500 text-sm">
+            <div class="hidden md:flex items-center gap-1 cursor-pointer hover:text-[#0066ff]">
+                <i class="far fa-list-alt"></i> My Enrollments
+            </div>
+            <i class="far fa-bell cursor-pointer"></i>
+            <i class="fas fa-bullhorn cursor-pointer"></i>
+            <div class="flex items-center gap-2 border-l pl-6">
+                <div class="text-right">
+                    <p class="text-[10px] font-bold text-slate-800 leading-none">Trustin Neo</p>
+                    <p class="text-[9px]">Trainee</p>
+                </div>
+                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-[#0066ff]">
+                    <i class="fas fa-user"></i>
+                </div>
+                <i class="fas fa-chevron-down text-[10px]"></i>
+            </div>
+        </div>
+    </nav>
 
-    <main class="max-w-6xl mx-auto px-6 py-12">
-        <!-- Top Section: Available Programs -->
+    <main class="max-w-[1400px] mx-auto px-6 py-8">
+        
+        <!-- Tab Controls with Upcoming to the left and accented -->
+        <div class="flex flex-wrap justify-end gap-2 mb-8">
+            <button class="tab-accent text-xs px-4 py-2 rounded flex items-center gap-2 shadow-sm font-bold">
+                <i class="fas fa-calendar-plus text-[10px]"></i> Upcoming Courses
+            </button>
+            <button class="bg-[#0066ff] text-white text-xs px-4 py-2 rounded flex items-center gap-2">
+                <i class="fas fa-play text-[10px]"></i> Active Enrollments
+            </button>
+            <button class="bg-white border text-slate-600 text-xs px-4 py-2 rounded flex items-center gap-2">
+                <i class="fas fa-history text-[10px]"></i> Past Enrollments
+            </button>
+            <div class="bg-[#0066ff] text-white text-xs px-3 py-2 rounded font-bold ml-2">3 Active</div>
+        </div>
+
         <section class="mb-12">
-            <h2 class="text-xl font-bold mb-6 text-slate-800">Available Program Collections</h2>
+            <h2 class="text-lg font-bold mb-6 text-slate-800">Upcoming Courses Available</h2>
             <div class="grid md:grid-cols-3 gap-6">
-                <div class="bg-white p-5 border-2 border-[#0066ff] rounded-2xl shadow-sm flex items-center gap-5">
-                    <div class="w-14 h-14 bg-blue-50 rounded-full flex items-center justify-center shrink-0">
-                        <i class="fas fa-shield-alt text-2xl text-[#0066ff]"></i>
+                <div class="card-portal border-t-4 border-green-500">
+                    <div class="h-40 bg-gradient-to-r from-green-50 to-green-100 p-4 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-certificate text-green-500/10 text-[120px]"></i>
+                        </div>
+                        <div class="relative z-10 text-green-700 font-bold text-xl uppercase tracking-tighter">NCP Certified Professional</div>
                     </div>
-                    <div>
-                        <h4 class="font-bold text-slate-800">Policy System</h4>
-                        <p class="text-[11px] text-slate-500 uppercase font-semibold">ABAC & Policy Architecture</p>
-                    </div>
-                </div>
-                <div class="bg-white p-5 border border-slate-200 rounded-2xl shadow-sm flex items-center gap-5 opacity-60">
-                    <div class="w-14 h-14 bg-slate-100 rounded-full flex items-center justify-center shrink-0">
-                        <i class="fas fa-database text-2xl text-slate-400"></i>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-slate-800">SAP Products</h4>
-                        <p class="text-[11px] text-slate-500 uppercase font-semibold italic">Prerequisite required</p>
+                    <div class="p-5">
+                        <h3 class="font-bold text-sm h-10 mb-4">NextLabs Certified Professional - Foundation</h3>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="badge-status badge-upcoming">Starts: May 11, 2026</span>
+                            <button class="text-[10px] text-[#0066ff] font-bold uppercase hover:underline">Register Now</button>
+                        </div>
                     </div>
                 </div>
-                <div class="bg-white p-5 border border-slate-200 rounded-2xl shadow-sm flex items-center gap-5 opacity-60">
-                    <div class="w-14 h-14 bg-slate-100 rounded-full flex items-center justify-center shrink-0">
-                        <i class="fas fa-cloud-upload-alt text-2xl text-slate-400"></i>
+
+                <div class="card-portal border-t-4 border-purple-500">
+                    <div class="h-40 bg-gradient-to-r from-purple-50 to-purple-100 p-4 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-award text-purple-500/10 text-[120px]"></i>
+                        </div>
+                        <div class="relative z-10 text-purple-700 font-bold text-xl uppercase tracking-tighter">NCSE Certified Expert</div>
                     </div>
-                    <div>
-                        <h4 class="font-bold text-slate-800">SkyDRM</h4>
-                        <p class="text-[11px] text-slate-500 uppercase font-semibold">Coming Soon</p>
+                    <div class="p-5">
+                        <h3 class="font-bold text-sm h-10 mb-4">NCSE - Enterprise Solutions Expert Path</h3>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="badge-status badge-upcoming">Starts: Jun 15, 2026</span>
+                            <button class="text-[10px] text-[#0066ff] font-bold uppercase hover:underline">View Schedule</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-portal border-t-4 border-slate-400">
+                    <div class="h-40 bg-slate-100 flex items-center justify-center relative">
+                         <i class="fas fa-lock text-slate-200 text-6xl"></i>
+                         <span class="absolute text-[10px] font-bold text-slate-400 uppercase bottom-4">Locked Level</span>
+                    </div>
+                    <div class="p-5 opacity-50">
+                        <h3 class="font-bold text-sm h-10 mb-4">Advanced Cloud Security Architecture</h3>
+                        <div class="flex justify-between items-center mt-6">
+                            <span class="text-[9px] font-bold text-slate-400 uppercase">Available Q3 2026</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <div class="grid lg:grid-cols-3 gap-12">
-            <!-- Left Column: Registration Form -->
-            <div class="lg:col-span-2">
-                <h2 class="text-2xl font-bold text-[#0066ff] mb-6">Course Registration</h2>
-                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
-                    <p class="text-sm text-slate-500 mb-8">Complete the details below to enroll in chosen NCSS modules.</p>
-                    <form class="space-y-6">
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-xs font-bold uppercase text-slate-400 mb-2">First Name</label>
-                                <input type="text" class="form-control" placeholder="Enter first name">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Last Name</label>
-                                <input type="text" class="form-control" placeholder="Enter last name">
-                            </div>
-                        </div>
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Company</label>
-                                <input type="text" class="form-control" placeholder="Organization name">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Job Title</label>
-                                <input type="text" class="form-control" placeholder="Professional title">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Email Address</label>
-                            <input type="email" class="form-control" placeholder="work@company.com">
-                        </div>
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Country</label>
-                                <input type="text" class="form-control" placeholder="Location">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Time Zone</label>
-                                <input type="text" class="form-control" placeholder="UTC / GMT offset">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Select Courses</label>
-                            <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-100">
-                                <label class="flex items-center gap-3 cursor-pointer">
-                                    <input type="checkbox" class="w-4 h-4 text-[#0066ff]" checked>
-                                    <span class="text-sm font-semibold">NCSS Policy System</span>
-                                </label>
-                                <label class="flex items-center gap-3 cursor-pointer">
-                                    <input type="checkbox" class="w-4 h-4 text-[#0066ff]">
-                                    <span class="text-sm font-semibold">NCSS SAP Products</span>
-                                </label>
-                            </div>
-                        </div>
-                        <button type="submit" class="btn-primary w-full py-4 rounded-xl text-sm uppercase tracking-widest shadow-lg shadow-blue-200">Submit Registration</button>
-                    </form>
-                </div>
-            </div>
-
-            <!-- Right Column: Journey Path -->
-            <div class="space-y-8">
-                <h2 class="text-xl font-bold text-slate-800">Learning Journey</h2>
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 relative">
-                    <div class="absolute left-10 top-10 bottom-10 w-0.5 bg-slate-100"></div>
-                    <div class="space-y-10 relative">
-                        <div class="flex gap-5 items-start">
-                            <div class="w-8 h-8 rounded-full bg-[#0066ff] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-md z-10">1</div>
-                            <div>
-                                <p class="font-bold text-sm">Policy Foundation</p>
-                                <p class="text-[11px] text-slate-500 mt-1">Core ABAC concepts and installation.</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-5 items-start">
-                            <div class="w-8 h-8 rounded-full bg-white border-2 border-slate-200 text-slate-400 flex items-center justify-center font-bold text-xs shrink-0 z-10">2</div>
-                            <div>
-                                <p class="font-bold text-sm text-slate-400">Policy Creation</p>
-                                <p class="text-[11px] text-slate-400 mt-1">Advanced mapping and hands-on labs.</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-5 items-start">
-                            <div class="w-8 h-8 rounded-full bg-white border-2 border-slate-200 text-slate-400 flex items-center justify-center font-bold text-xs shrink-0 z-10">3</div>
-                            <div>
-                                <p class="font-bold text-sm text-slate-400">Final Assessment</p>
-                                <p class="text-[11px] text-slate-400 mt-1">Project defense and certification.</p>
-                            </div>
-                        </div>
+        <div class="bg-white p-8 rounded shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-light text-slate-800 mb-2">Register for NCSS Certification</h2>
+            <p class="text-sm text-slate-500 mb-10 border-b pb-6">Fill in details to secure your seat in upcoming training sessions.</p>
+            
+            <form class="space-y-8">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wide">First Name</label>
+                        <input type="text" class="form-control" placeholder="First Name">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wide">Last Name</label>
+                        <input type="text" class="form-control" placeholder="Last Name">
                     </div>
                 </div>
-                
-                <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100">
-                    <h4 class="text-sm font-bold text-[#0066ff] mb-2">Need Help?</h4>
-                    <p class="text-[11px] text-slate-600 leading-relaxed">Contact academy@nextlabs.com for assistance with your registration or prerequisites.</p>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wide">Company</label>
+                        <input type="text" class="form-control" placeholder="Company">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wide">Job Title</label>
+                        <input type="text" class="form-control" placeholder="Job Title">
+                    </div>
                 </div>
-            </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wide">Email</label>
+                    <input type="email" class="form-control" placeholder="rneo@nextlabs.com">
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wide">Country</label>
+                        <input type="text" class="form-control" placeholder="Country">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-2 uppercase tracking-wide">Time Zone</label>
+                        <input type="text" class="form-control" placeholder="PST, CET, SGT">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 pt-4">
+                    <div>
+                        <label class="block text-xs font-bold text-[#0066ff] mb-3 uppercase">NCSS Policy System Session</label>
+                        <select class="form-control bg-white">
+                            <option value="">Select a session...</option>
+                            <option>May | Start: Mon, May 11 | End: Tue, May 19 – Open</option>
+                            <option>Jul | Start: Wed, Jul 15 | End: Thu, Jul 23 – Open</option>
+                            <option>Sep | Start: Mon, Sep 14 | End: Tue, Sep 22 – Open</option>
+                            <option>Nov | Start: Mon, Nov 16 | End: Tue, Nov 24 – Open</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 mb-3 uppercase">NCSS SAP Products Session</label>
+                        <select class="form-control bg-white">
+                            <option value="">Select a session...</option>
+                            <option>May–Jun | Start: Wed, May 27 | End: Tue, Jun 9 – Open</option>
+                            <option>Aug | Start: Mon, Aug 3 | End: Fri, Aug 14 – Open</option>
+                            <option>Sep–Oct | Start: Wed, Sep 30 | End: Tue, Oct 13 – Open</option>
+                            <option>Dec | Start: Wed, Dec 2 | End: Tue, Dec 15 – Open</option>
+                        </select>
+                        <p class="text-[10px] mt-2 text-slate-400 font-bold italic">Requires NCSS Policy System completion</p>
+                    </div>
+                </div>
+
+                <div class="pt-6">
+                    <button type="submit" class="btn-primary w-full md:w-auto px-12 py-3 rounded text-sm uppercase tracking-widest shadow-md">
+                        <i class="fas fa-sign-in-alt mr-2"></i> Submit Registration
+                    </button>
+                </div>
+            </form>
         </div>
     </main>
 
-    <footer class="mt-auto py-10 border-t border-slate-200">
-        <div class="max-w-6xl mx-auto px-6 text-center text-[10px] text-slate-400 uppercase tracking-widest">
-            Authorized Access Only. © 2024 NextLabs, Inc.
+    <footer class="py-12 border-t mt-12 bg-white">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <div class="flex justify-center gap-10 mb-6 grayscale opacity-50">
+                 <img src="https://via.placeholder.com/100x40?text=PARTNER" alt="Partner">
+                 <img src="https://via.placeholder.com/100x40?text=SAP" alt="SAP">
+            </div>
+            <p class="text-[10px] text-slate-400 uppercase tracking-widest">Authorized Access Only. © 2026 NextLabs, Inc.</p>
         </div>
     </footer>
 </body>
